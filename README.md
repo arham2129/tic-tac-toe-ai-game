@@ -16,15 +16,16 @@ This is a simple command-line Tic-Tac-Toe game where a human player competes aga
 ## Installation
 1. Clone this repository:
     ```bash
-    git clone https://github.com/yourusername/tictactoe-ai.git
+    git clone https://github.com/arham2129/tic-tac-toe-ai-game.git
+    cd tic-tac-toe-ai-game
     ```
 2. Install the `easyAI` library:
     ```bash
-    pip install easyAI
+    pip install easyAI==2.0.12
     ```
 3. Run the game:
     ```bash
-    python tictactoe.py
+    python "Tic-Tac-Toe vs AI.py"
     ```
 
 ## Controls

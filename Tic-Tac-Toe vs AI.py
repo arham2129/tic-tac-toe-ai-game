@@ -55,14 +55,17 @@ if __name__ == "__main__":
     game = TicTacToe([Human_Player(), AI_Player(ai_algo)])
     while not game.is_over():
         game.show()
-        move = int(input("Your move (1-9) = "))
-        if move in game.possible_moves():
-            game.make_move(move)
-            if not game.is_over():
-                game.current_player = 2  
-                game.play()  
-                game.current_player = 1  
+        if game.current_player == 1:
+            try:
+                move = int(input("Your move (1-9) = "))
+            except ValueError:
+                move = None
+            if move not in game.possible_moves():
+                print("Invalid move, try again")
+                continue
         else:
-            print("invalid move try again")
+            move = ai_algo(game)
+        game.make_move(move)
+        game.switch_player()
     game.show()
     game.end_message()  
